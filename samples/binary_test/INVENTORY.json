@@ -1,0 +1,23 @@
+{
+  "exact_duplicates": [],
+  "extensions_included": [
+    ".md",
+    ".json",
+    ".jsonl",
+    ".csv",
+    ".txt"
+  ],
+  "files": [],
+  "representation_groups": [],
+  "root": "./workspace/corpus_scan\\src",
+  "schema": "corpus_scan.inventory.v1",
+  "started_epoch": 1786986343.3155608,
+  "summary": {
+    "exact_duplicate_groups": 0,
+    "file_count": 0,
+    "representation_group_count": 0,
+    "strict_utf8_files": 0,
+    "total_bytes": 0
+  },
+  "tool": "corpus-scan"
+}

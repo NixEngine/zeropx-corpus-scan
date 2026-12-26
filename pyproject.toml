@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "zeropx-corpus-scan"
+version = "0.4.0"
+description = "Byte-honest inventory of a document corpus: SHA-256, UTF-8 validity, heading tree, dedup, PDF page-range partition. Read-only, zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{ name = "Dr. Vander Geraldo Rodrigues da Cunha Júnior", email = "vgrcjr@gmail.com" }]
+keywords = ["corpus", "e-discovery", "audit", "compliance", "provenance", "sha256", "static-analysis"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Legal Industry",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+ledger = ["zeropx-receipt-chain>=0.2"]
+
+[project.scripts]
+corpus-scan = "corpus_scan.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/NixEngine/zeropx-corpus-scan"
+Repository = "https://github.com/NixEngine/zeropx-corpus-scan"
+Issues = "https://github.com/NixEngine/zeropx-corpus-scan/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/corpus_scan"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/samples", "/README.md", "/LICENSE", "/AI_PROVENANCE_POLICY.md", "/CHANGELOG.md"]
